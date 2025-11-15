@@ -1,0 +1,35 @@
+- name: Ensure Java is installed
+  package:
+    name: openjdk-17-jdk
+    state: present
+
+- name: Create app directory
+  file:
+    path: /opt/sms
+    state: directory
+    owner: root
+    mode: '0755'
+
+- name: Upload application jar (placeholder)
+  copy:
+    src: ../../application/sms/target/sms-*.jar
+    dest: /opt/sms/app.jar
+  ignore_errors: yes
+
+- name: Create systemd service for application
+  template:
+    src: app.service.j2
+    dest: /etc/systemd/system/sms.service
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+- name: Enable and start sms service
+  systemd:
+    name: sms.service
+    enabled: yes
+    state: started
+- name: Deploy application (placeholder)
+  debug:
+    msg: "Add tasks to deploy application here"

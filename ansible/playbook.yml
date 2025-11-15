@@ -1,0 +1,20 @@
+- hosts: all
+  become: false
+  
+  roles:
+    - common
+  
+- hosts: db
+  become: true
+  roles:
+    - db
+
+- hosts: app
+  become: true
+  roles:
+    - app
+
+- hosts: monitoring
+  become: true
+  roles:
+    - monitoring

@@ -1,0 +1,16 @@
+- name: Install PostgreSQL client
+  package:
+    name: postgresql-client
+    state: present
+
+- name: Ensure psql is available (debug)
+  command: psql --version
+  register: psql_version
+  ignore_errors: yes
+
+- name: Show psql version
+  debug:
+    var: psql_version.stdout
+- name: Prepare database (placeholder)
+  debug:
+    msg: "Add tasks to configure database here"

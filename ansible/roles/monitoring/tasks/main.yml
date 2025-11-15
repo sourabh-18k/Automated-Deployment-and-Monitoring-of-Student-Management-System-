@@ -1,0 +1,9 @@
+- name: Install Nagios (placeholder)
+  debug:
+    msg: "Install Nagios and configure monitoring here. Use OS-specific packages and configuration templates."
+
+- name: Copy nagios config (placeholder)
+  copy:
+    src: ../../../monitoring/nagios-config/
+    dest: /etc/nagios/
+  ignore_errors: yes

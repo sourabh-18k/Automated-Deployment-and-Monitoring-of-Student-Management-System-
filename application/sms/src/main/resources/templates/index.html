@@ -1,0 +1,49 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Students</title>
+  </head>
+  <body>
+    <h1>Students</h1>
+    <a href="/add">Add student</a>
+    <table border="1">
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Action</th></tr>
+      <tr th:each="s : ${students}">
+        <td th:text="${s.id}">1</td>
+        <td th:text="${s.name}">Name</td>
+        <td th:text="${s.email}">email</td>
+        <td th:text="${s.course}">course</td>
+        <td><a th:href="@{/delete/{id}(id=${s.id})}">Delete</a></td>
+      </tr>
+    </table>
+  </body>
+</html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <title>Students</title>
+  </head>
+  <body>
+    <h1>Students</h1>
+
+    <a th:href="@{/add}">Add student</a>
+
+    <table border="1" cellpadding="6" style="margin-top:1rem;">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="s : ${students}">
+          <td th:text="${s.id}">1</td>
+          <td th:text="${s.name}">Name</td>
+          <td th:text="${s.email}">email@example.com</td>
+          <td th:text="${s.course}">Course</td>
+          <td><a th:href="@{/delete/{id}(id=${s.id})}">Delete</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(students)}"><td colspan="5">No students</td></tr>
+      </tbody>
+    </table>
+  </body>
+</html>

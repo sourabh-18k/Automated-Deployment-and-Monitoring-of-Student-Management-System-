@@ -1,0 +1,13 @@
+[Unit]
+Description=Student Management System
+After=network.target
+
+[Service]
+User=root
+ExecStart=/usr/bin/java -jar /opt/sms/app.jar --spring.profiles.active=prod
+SuccessExitStatus=143
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
